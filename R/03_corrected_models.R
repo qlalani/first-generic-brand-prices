@@ -1,4 +1,4 @@
-# 05_corrected_models.R: the same question with the problems fixed.
+# 03_corrected_models.R: the same question with the problems fixed.
 #   - every brand with a matching ingredient and route is treated
 #   - brands are compared with other brands, not with generics
 #   - each drug package is compared with itself (package effects)
@@ -7,14 +7,14 @@
 
 fit_corrected_models <- function(d) {
   # Leave out brands whose first generic was approved in 2022 but not on sale by year end.
-  on_sale <- filter(d, treated == 0 | (!is.na(first_sale) & first_sale <= "20221231"))
+  on_sale <- filter(d, treated == 0 | (!is.na(first_sale) & first_sale <= as.Date("2022-12-31")))
   fit <- function(f, data = d, ...) feols(f, data, cluster = ~ingredient, notes = FALSE, ...)
   list(brands_only      = fit(log_price ~ treated * post | route + quarter),
        main             = fit(log_price ~ treated:post | ndc + period),
-       main_weighted    = fit(log_price ~ treated:post | ndc + period, weights = ~rx),
-       state_drug       = fit(log_price ~ treated:post | ndc^state^type + period),
+       main_weighted    = fit(log_price ~ treated:post | ndc + period, weights = ~prescriptions),
+       state_drug       = fit(log_price ~ treated:post | ndc^state^program + period),
        on_sale_2022     = fit(log_price ~ treated:post | ndc + period, on_sale),
-       on_sale_weighted = fit(log_price ~ treated:post | ndc + period, on_sale, weights = ~rx))
+       on_sale_weighted = fit(log_price ~ treated:post | ndc + period, on_sale, weights = ~prescriptions))
 }
 
 # Quarter-by-quarter gap, measured from the first quarter of 2022.

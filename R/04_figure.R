@@ -1,4 +1,4 @@
-# 06_figure.R: price gap by quarter from the corrected model.
+# 04_figure.R: price gap by quarter from the corrected model.
 make_figure <- function(model) {
   z <- as.data.frame(confint(model))
   names(z) <- c("low", "high")

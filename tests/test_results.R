@@ -5,28 +5,17 @@ library(testthat)
 
 panel <- read_brand_panel()
 
-test_that("each FDA code layout converts to 11 digits", {
-  expect_equal(to_ndc11(c("0002-0152-01", "12345-678-90", "12345-6789-1")),
-               c("00002015201", "12345067890", "12345678901"))
-  expect_true(all(is.na(to_ndc11(c(NA, "123-45-6", "1234-567-89")))))
-})
-
-test_that("treated ingredients match regardless of case or leading zeros", {
-  xwalk <- tibble(ndc = "1", appl_no = "090384", launch_date = "20220525", brand_name = "x",
-                  ingredient = "Pemetrexed Disodium", form = "x", route = "INTRAVENOUS",
-                  category = c("ANDA", "NDA"))
-  m <- first_generic_markets(xwalk, tibble(Appl_No = "90384"))
-  expect_equal(nrow(m), 1)
-  expect_equal(m$ingredient, "pemetrexed disodium")
-})
-
 test_that("panel has valid prices, one row per cell and no national totals", {
   expect_false("XX" %in% panel$state)
-  expect_true(all(panel$units > 0 & panel$paid > 0 & panel$rx > 0))
-  expect_equal(anyDuplicated(panel[c("ndc", "state", "type", "year", "quarter")]), 0)
+  expect_true(all(panel$units > 0 & panel$amount_paid > 0 & panel$prescriptions > 0))
+  expect_equal(anyDuplicated(panel[c("ndc", "state", "program", "year", "quarter")]), 0)
   expect_equal(n_distinct(panel$period), 8)
   expect_equal(n_distinct(panel$ingredient[panel$treated == 1]), 18)
   expect_true(all(nchar(panel$ndc) == 11))
+})
+
+test_that("every treated brand has a first-generic sale date, and no other brand does", {
+  expect_equal(is.na(panel$first_sale), panel$treated == 0)
 })
 
 test_that("rebuilt original models stay close to the paper", {

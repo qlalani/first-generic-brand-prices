@@ -62,7 +62,7 @@ The match is close but not exact. Medicaid has revised its files since 2024, and
 
 ## Run it
 
-You need R 4.3 or newer and these packages: `dplyr`, `readr`, `stringr`, `fixest`, `ggplot2`, `scales`, `testthat`. Rebuilding the data also needs `nanoparquet`.
+You need R 4.3 or newer and these packages: `dplyr`, `readr`, `stringr`, `fixest`, `ggplot2`, `testthat`. Rebuilding the data also needs `nanoparquet`.
 
 ```bash
 Rscript run_all.R             # corrected models, from the brand panel included here

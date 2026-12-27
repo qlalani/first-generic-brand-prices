@@ -10,11 +10,10 @@ if ("--panel" %in% args) build_brand_panel()
 panel <- read_brand_panel()
 
 corrected <- tidy_effect(fit_corrected_models(panel))
-by_quarter <- fit_by_quarter(panel)
+gaps <- price_gaps(fit_by_quarter(panel))
 write_csv(corrected, file.path(tab_dir, "corrected_models.csv"))
-write_csv(as_tibble(coeftable(by_quarter), rownames = "term"),
-          file.path(tab_dir, "price_gap_by_quarter.csv"))
-make_figure(by_quarter)
+write_csv(gaps, file.path(tab_dir, "price_gap_by_quarter.csv"))
+make_figure(gaps)
 
 if ("--original" %in% args) {
   # The paper was written in May 2024, most likely with 2023 data through June.

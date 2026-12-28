@@ -55,7 +55,7 @@ save("3_brand_share", ggplot(s, aes(quarter, 100 * brand_share)) + entry +
        scale_x_continuous("Quarters from the first generic sale", breaks = seq(-12, 12, 4), labels = function(x) ifelse(x > 0, paste0("+", x), x)) +
        scale_y_continuous(limits = c(0, 101), labels = function(x) paste0(x, "%")) +
        labs(title = "Half of prescriptions had left the brand one quarter later", subtitle = "Brand share of the market's prescriptions, typical (median) drug", y = NULL,
-            caption = "Shaded: the middle half of 157 markets. These are prescriptions, not patients. Rebates are not in the data, so shares say nothing about net cost.") + style)
+            caption = "Shaded: the middle half of 157 markets. These are prescriptions, not patients.\nRebates are not in the data, so this says nothing about net cost.") + style)
 
 # 4. Payment index
 i <- read("payment_index")

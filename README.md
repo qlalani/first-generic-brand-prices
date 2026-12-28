@@ -1,6 +1,6 @@
 # What happens to a brand drug's price after its first generic arrives?
 
-**Prices of these brands slowed sharply, but most did not fall.** Over the three years after the first generic, Medicaid's payment per unit for the brand was, on average, **7.7% lower** than for brands with no generic (95% interval: 10.3% to 5.0% lower).
+**Prices of these brands slowed sharply, but most did not fall.** Over the three years after the first generic, Medicaid's payment per unit for the brand averaged **7.7% lower**, measured against brands with no generic (95% interval: 10.3% to 5.0% lower).
 
 ![Price paths](outputs/figures/1_price_paths.png)
 
@@ -26,39 +26,38 @@ Three years after entry:
 | Check 6: only markets with no authorized generic | −8.5% | −11.7% to −5.1% |
 | Added later: remove each brand's earlier trend | −13.4% | −17.2% to −9.4% |
 
-The 117 markets that can be followed for four years were at −3.2%, −5.9%, −9.9% and −15.0% in years 1 to 4. All checks are in [checks.csv](outputs/tables/checks.csv).
+The 117 markets that can be followed for four years were at −3.2%, −5.9%, −9.9% and −15.0% in years 1 to 4. All checks are in [outputs/tables](outputs/tables).
 
-**Why is the state number larger?** In some states the payment for the brand dropped by more than half. That is true of about 10% of brand and state pairs after three years, and 1% for comparison brands. This looks like state payment caps. It is not proven. (A first run of check 2 weighted states wrongly and gave −16.9%.)
+**Why is the state number larger?** In some states the payment for the brand dropped by more than half. That is about 10% of brand and state pairs after three years, against 1% for comparison brands. This looks like state payment caps. It is not proven. (A first run of check 2 weighted states wrongly and gave −16.9%.)
 
 ## How it was done
 
 1. **Date each generic** by its first sale in Medicaid's product file, not by FDA approval. Check that it was the first.
 2. **Pick the brands:** 157 markets with a first generic between 2016Q3 and 2022Q4, and 317 comparison markets with no generic.
 3. **Get prices:** Medicaid payments divided by units, by drug and quarter, nationally.
-4. **Compare** the two groups over the same quarters, from three years before to three years after.
-5. **Check** the result against other rules, drugs, dates and weights.
+4. **Compare** the two groups from three years before to three years after.
+5. **Check** other rules, drugs, dates and weights.
 
-[METHODS.md](docs/METHODS.md) explains the model with one worked example.
+[METHODS.md](docs/METHODS.md) explains the model with an example.
 
 **Planned or added later?** The question, model, main result and checks 1 to 8 were [planned](docs/PLAN.md) before prices were seen. Added after: the price paths and medians, the state payment drops, and the checks marked "added later". Every change is in [CHANGES.md](docs/CHANGES.md).
 
 ## Limits
 
-- **Payments are before rebates.** The data cannot show what Medicaid paid in the end.
+- **Medicaid only, and before rebates.** The data cannot show what Medicaid paid in the end.
 - **Payment caps** may explain part of the fall. That is a payment rule, not a price cut.
-- **Medicaid only.**
 - **Some calls were made by hand,** each listed with its reason in [manual_rulings.csv](data/manual_rulings.csv).
 
 ## Run it
 
-You need R with `data.table`, `fixest`, `nanoparquet` and `ggplot2`.
+Needs R with `data.table`, `fixest`, `nanoparquet` and `ggplot2`.
 
 ```
 ./run.sh          # models, figures and tests, from the files in data/
 ./run.sh raw      # also download the raw files and rebuild data/ (needs Python with duckdb)
 ```
 
-`sql/` and `python/` build the data, in number order. `R/` has the models and figures. The raw files change over time, so a later download can give slightly different lists.
+`sql/` and `python/` build the data, in number order. `R/` has the models and figures. The raw files change over time, so later downloads can differ slightly.
 
 ## How it was made
 

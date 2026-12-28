@@ -1,6 +1,6 @@
 #!/bin/bash
 # ./run.sh            models, checks, figures and tests from the files in data/ (about 3 minutes)
-# ./run.sh raw        the same, after building data/ from the raw files in raw/ (about 1 minute more)
+# ./run.sh raw        the same, after building data/ from the raw files in raw/ (about 30 seconds more, once downloaded)
 # PYTHON can point to a Python that has duckdb.
 set -euo pipefail
 cd "$(dirname "$0")"

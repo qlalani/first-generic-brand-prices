@@ -50,3 +50,5 @@ The list is now frozen. Hashes are in `frozen/SHA256`.
 - Comparison packages with no prescriptions in the year before get no weight. They are now left out of every list, as they already were in the main one.
 - The combined payment index at quarter +12 is 51.9 from 120 markets. The earlier build had 51.2 from 122. This build reads strength and unit type for each NDC9, not each package.
 - Item 7 gives Texas as the low end for states. Utah (2%) and DC (1%) were lower.
+
+**10. 2026-12-28, the data build moved to its own project.** Loading the raw files, linking drug codes, and dating first generics now happen in the Medicaid Drug Price Panel. This repo reads its published tables and keeps the study's own choices: cut-offs, window, rulings and models. Nothing in the study changed. Both drug lists are the same byte for byte, all national and state prices match row for row, and every result table matches to at least 12 digits. The 24 `other_form` rulings moved with the linking code.

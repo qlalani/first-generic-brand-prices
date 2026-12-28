@@ -1,4 +1,4 @@
--- Step 7. Add this run's treated and comparison packages to the table of lists. The first run ("base") is the main study.
+-- Step 4. Add this run's treated and comparison packages to the table of lists. The first run ("base") is the main study.
 create table if not exists lists (list varchar, stack int, treated int, market_id varchar, base_ingredient varchar, ndc9 varchar);
 insert into lists
 select list, entry_q, 1, market_id, any_value(base_ingredient), ndc9

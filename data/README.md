@@ -12,6 +12,6 @@ All payments are Medicaid payments to pharmacies, before rebates. Quarters in th
 | `prices.parquet` | an NDC9 and quarter, national | prescriptions, payments, units |
 | `state_prices.parquet` | an NDC9, state and quarter | used in check 2; small counts are hidden by Medicaid |
 
-Rulings: `other_form` means old products with no form on file do not count against this market. `drop_treated`, `drop_package` and `drop_comparison` remove a market or package. `comparison_one_build` removes comparison brands that only one of the two builds accepted. `treated_one_build` removes nothing. It sets `both_builds` to 0.
+Rulings: `drop_treated`, `drop_package` and `drop_comparison` remove a market or package. `comparison_one_build` removes comparison brands that only one of the two builds accepted. `treated_one_build` removes nothing. It sets `both_builds` to 0.
 
-Sources: Medicaid State Drug Utilization Data 2011 to 2026, Medicaid Drug Rebate Program product file 2026Q3, FDA Orange Book, Drugs@FDA, and the NDC directory.
+Source: the [Medicaid Drug Price Panel](https://github.com/qlalani/medicaid-drug-price-panel), built from Medicaid State Drug Utilization Data 2011 to 2026, the Medicaid Drug Rebate Program product file for 2026Q3, the FDA Orange Book, Drugs@FDA, and the NDC directory. Rulings about how a drug code is linked are kept there.

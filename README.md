@@ -32,7 +32,7 @@ The 117 markets that can be followed for four years were at −3.2%, −5.9%, �
 
 ## How it was done
 
-1. **Date each generic** by its first sale in Medicaid's product file, not by FDA approval. Check that it was the first.
+1. **Start from my [Medicaid Drug Price Panel](https://github.com/qlalani/medicaid-drug-price-panel).** It is a separate project that says what every drug code is and when each first generic went on sale. The date is the first sale, not the FDA approval.
 2. **Pick the brands:** 157 markets with a first generic between 2016Q3 and 2022Q4, and 317 comparison markets with no generic.
 3. **Get prices:** Medicaid payments divided by units, by drug and quarter, nationally.
 4. **Compare** the two groups from three years before to three years after.
@@ -54,10 +54,10 @@ Needs R with `data.table`, `fixest`, `nanoparquet` and `ggplot2`.
 
 ```
 ./run.sh          # models, figures and tests, from the files in data/
-./run.sh raw      # also download the raw files and rebuild data/ (needs Python with duckdb)
+./run.sh panel    # first rebuild data/ from the panel (needs Python with duckdb)
 ```
 
-`sql/` and `python/` build the data, in number order. `R/` has the models and figures. The raw files change over time, so later downloads can differ slightly.
+To rebuild `data/`, put the [panel](https://github.com/qlalani/medicaid-drug-price-panel) next to this folder and build it first. `sql/` picks the brands and gets their prices, in number order. `R/` has the models and figures.
 
 ## How it was made
 

@@ -1,4 +1,4 @@
-"""Step 11. Writes the treated and comparison lists to data/ as readable tables, with the flags used in check 6."""
+"""Step 8. Writes the treated and comparison lists to data/ as readable tables, with the flags used in check 6."""
 import csv
 
 from database import connect
@@ -27,8 +27,8 @@ write("treated", """
         from lists where list = 'base' and treated = 1 group by 1),
     flags as (
         select b.market_id,
-            exists (from on_market a where a.market_id = b.market_id and class = 'authorized_generic' and first_seen <= e + 12) as authorized_generic,
-            exists (from on_market a where a.base_ingredient = m.base_ingredient and a.route_group = m.route_group and class = 'brand' and market_q <= e + 12
+            exists (from drugs a where a.market_id = b.market_id and drug_type = 'authorized generic' and first_seen <= e + 12) as authorized_generic,
+            exists (from drugs a where a.base_ingredient = m.base_ingredient and a.route_group = m.route_group and drug_type = 'brand' and market_q <= e + 12
                 and a.application not in (select application from original_brand_main o where o.market_id = b.market_id)) as brand_competitor
         from brand b join markets m using (market_id))
     select b.market_id, n.names || ' (' || lower(m.form) || ', ' || lower(m.route) || ')' as drug, m.base_ingredient as ingredient_no_salt,

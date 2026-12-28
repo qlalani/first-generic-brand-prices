@@ -1,16 +1,16 @@
--- Step 10. Two descriptions of the treated markets, by quarters from entry (k). No model.
+-- Step 7. Two descriptions of the treated markets, by quarters from entry (k). No model.
 create or replace table market_sales as
 with products_in_market as (
     select market_id, ndc9, stack as e, 'brand' as role from lists where list = 'base' and treated = 1
     union all
-    select o.market_id, o.ndc9, t.entry_q, o.class from on_market o join treated_main t using (market_id)
-    where t.problem is null and o.class in ('anda', 'authorized_generic', 'other_nda') and o.name not like '%DILUENT FOR%'
+    select o.market_id, o.ndc9, t.entry_q, o.drug_type from drugs o join treated_main t using (market_id)
+    where t.problem is null and o.drug_type in ('generic', 'authorized generic', 'NDA under a generic name') and o.name not like '%DILUENT FOR%'
         and o.ndc9 not in (select ndc9 from lists where list = 'base' and treated = 1)),
 strengths as (
     select l.ndc9, min(p.strength) as strength from link_products l join products p on p.application = l.application and p.product = l.product
     group by 1 having count(distinct p.strength) = 1),
 one_unit as (
-    select m.ndc9, a.market_id, min(unit) as unit from mdrp m join products_in_market a on a.ndc9 = m.ndc9 and m.q between e - 12 and e + 12
+    select m.ndc9, a.market_id, min(unit) as unit from listings m join products_in_market a on a.ndc9 = m.ndc9 and m.q between e - 12 and e + 12
     group by all having count(distinct unit) = 1)
 select a.*, s.strength, u.unit, n.q - a.e as k, sum(n.rx) as rx, sum(paid) as paid, sum(units) as units, sum(rx_priced) as rx_priced
 from products_in_market a join national n on n.ndc9 = a.ndc9 and n.q between a.e - 12 and a.e + 12
@@ -19,7 +19,7 @@ group by all;
 
 -- Question 2: the brand's share of the market's prescriptions.
 create or replace table shares as
-select market_id, k, sum(rx) filter (role = 'brand') as brand_rx, sum(rx) filter (role = 'authorized_generic') as authorized_generic_rx, sum(rx) as all_rx
+select market_id, k, sum(rx) filter (role = 'brand') as brand_rx, sum(rx) filter (role = 'authorized generic') as authorized_generic_rx, sum(rx) as all_rx
 from market_sales group by all having sum(rx) > 0;
 copy (
     select k as quarter, count(*) as markets, median(coalesce(brand_rx, 0) / all_rx) as brand_share,
@@ -38,7 +38,7 @@ with usable as (                            -- the same unit rule as the main mo
     qualify units / rx_priced between usual / 5 and usual * 5),
 strengths as (
     select market_id, strength, unit, k, sum(units) filter (role = 'brand') as brand_units, sum(paid) / sum(units) as price,
-        sum(paid) filter (role = 'brand') / sum(units) filter (role = 'brand') as brand_price, bool_or(role = 'anda') as has_generic
+        sum(paid) filter (role = 'brand') / sum(units) filter (role = 'brand') as brand_price, bool_or(role = 'generic') as has_generic
     from usable group by all),
 basket as (
     select market_id, strength, unit, sum(brand_units) filter (k between -4 and -1) as fixed_units from strengths group by all

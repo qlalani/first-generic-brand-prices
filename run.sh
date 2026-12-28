@@ -1,12 +1,11 @@
 #!/bin/bash
 # ./run.sh            models, checks, figures and tests from the files in data/ (about 3 minutes)
-# ./run.sh raw        the same, after building data/ from the raw files in raw/ (about 30 seconds more, once downloaded)
+# ./run.sh panel      the same, after rebuilding data/ from the Medicaid Drug Price Panel (a few seconds more)
 # PYTHON can point to a Python that has duckdb.
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p work outputs/tables outputs/figures
-if [ "${1:-}" = raw ]; then
-  "${PYTHON:-python3}" python/00_download.py
+if [ "${1:-}" = panel ]; then
   "${PYTHON:-python3}" python/build.py
   "${PYTHON:-python3}" tests/test_build.py
 fi

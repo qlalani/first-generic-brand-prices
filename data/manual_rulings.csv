@@ -1,0 +1,55 @@
+action,market_id,ndc9,quarters,reason,source
+drop_treated,PENTAMIDINE ISETHIONATE|INJECTABLE|INJECTION,,,Pentam. Not a first generic: four generics in this form were approved from 1992 to 1995.,"outside audit, FDA records (ANDA 073479, 073447, 074303, 073617)"
+drop_package,CYCLOSPORINE|EMULSION|OPHTHALMIC,000235301,,Restasis MultiDose bottle. No generic is rated equal to it.,"outside audit, FDA records; Orange Book product 002 has no code"
+drop_package,VILAZODONE HYDROCHLORIDE|TABLET|ORAL,004561101,,Viibryd starter pack. No generic version of the pack exists.,"outside audit, FDA records"
+drop_comparison,CORTICOTROPIN|INJECTABLE|INJECTION,,,"Acthar and Cortrophin. FDA approved a generic before 2011, when the sales data start.",Orange Book
+drop_comparison,CROTAMITON|CREAM|TOPICAL,,,"Eurax cream. FDA approved a generic before 2011, when the sales data start.",Orange Book
+drop_comparison,CROTAMITON|LOTION|TOPICAL,,,"Eurax lotion. FDA approved a generic before 2011, when the sales data start.",Orange Book
+drop_comparison,DIMETHYL SULFOXIDE|SOLUTION|INTRAVESICAL,,,"Rimso-50. FDA approved a generic before 2011, when the sales data start.",Orange Book
+drop_comparison,DIAZOXIDE|SUSPENSION|ORAL,,,Proglycem. FDA approved a generic in 1987. Only matters in check 7.,Orange Book
+drop_comparison,PENTAMIDINE ISETHIONATE|FOR SOLUTION|INHALATION,,,Nebupent. Generics of the ingredient were approved from 1992. Only matters in check 7.,Orange Book
+drop_comparison,PENTAMIDINE ISETHIONATE|INJECTABLE|INJECTION,,,Pentam. Generics of the ingredient were approved from 1992. Only matters in check 7.,Orange Book
+drop_comparison,NEDOCROMIL SODIUM|SOLUTION/DROPS|OPHTHALMIC,,,Alocril. A generic (Akorn) was sold from September 2012 but never reached the Medicaid files.,"outside audit, FDA records (ANDA 090638)"
+drop_comparison,EDARAVONE|SOLUTION|INTRAVENOUS,,,Radicava. Generics were approved in May 2024 and the first sale date could not be settled.,"outside audit, FDA records (ANDA 215508, 216199)"
+comparison_one_build,"BECLOMETHASONE DIPROPIONATE MONOHYDRATE|SPRAY, METERED|NASAL",,,Beconase AQ. The second build counted the older Qvar inhaler as another version of the ingredient.,second build of the list
+comparison_one_build,"BECLOMETHASONE DIPROPIONATE|AEROSOL, METERED|INHALATION",,,Qvar. The second build counted the older Qvar inhaler as another version of the ingredient.,second build of the list
+comparison_one_build,"BECLOMETHASONE DIPROPIONATE|AEROSOL, METERED|NASAL",,,Qnasl. The second build counted the older Qvar inhaler as another version of the ingredient.,second build of the list
+comparison_one_build,BESIFLOXACIN HYDROCHLORIDE|SUSPENSION/DROPS|OPHTHALMIC,,,Besivance. The second build counted a package under a misspelled ingredient name as another version.,second build of the list
+comparison_one_build,CEFTRIAXONE SODIUM; LIDOCAINE|INJECTABLE|INJECTION,,,"Rocephin kit. The second build treated it as plain ceftriaxone, which has generics.",second build of the list
+comparison_one_build,COLISTIN SULFATE; HYDROCORTISONE ACETATE; NEOMYCIN SULFATE; THONZONIUM BROMIDE|SUSPENSION/DROPS|OTIC,,,Coly-Mycin S and Cortisporin-TC. The second build counted one as another version of the other.,second build of the list
+comparison_one_build,"CROFELEMER|TABLET, DELAYED RELEASE|ORAL",,,Mytesi. The second build counted the older Fulyzaq as another version of the ingredient.,second build of the list
+comparison_one_build,FERRIC PYROPHOSPHATE CITRATE|POWDER|INTRAVENOUS,,,Triferic. The second build counted Benicar packs that carry its application number by mistake.,second build of the list
+comparison_one_build,FISH OIL TRIGLYCERIDES|EMULSION|INTRAVENOUS,,,Omegaven. The second build counted unapproved fish oil products as another version.,second build of the list
+comparison_one_build,LEVONORGESTREL|SYSTEM|INTRAUTERINE,,,"Mirena, Kyleena, Skyla, Liletta. The second build counted levonorgestrel tablets, which have generics.",second build of the list
+comparison_one_build,MESTRANOL; NORETHINDRONE|TABLET|ORAL-28,,,Necon 1/50 and Norinyl 1/50. The second build counted one as a generic of the other.,second build of the list
+comparison_one_build,POVIDONE-IODINE|SOLUTION/DROPS|OPHTHALMIC,,,Betadine eye drops. The second build counted non-prescription povidone-iodine.,second build of the list
+comparison_one_build,SAQUINAVIR MESYLATE|TABLET|ORAL,,,Invirase. The second build counted Atacand packs that carry a saquinavir application number by mistake.,second build of the list
+comparison_one_build,VORTIOXETINE HYDROBROMIDE|TABLET|ORAL,,,"Trintellix. The second build counted its old name, Brintellix, as another version.",second build of the list
+comparison_one_build,ZINC ACETATE|CAPSULE|ORAL,,,Galzin. The second build counted unapproved zinc products as another version.,second build of the list
+comparison_one_build,ASCORBIC ACID; BIOTIN; CYANOCOBALAMIN; DEXPANTHENOL; ERGOCALCIFEROL; FOLIC ACID; NIACINAMIDE; PYRIDOXINE HYDROCHLORIDE; RIBOFLAVIN 5'-PHOSPHATE SODIUM; THIAMINE HYDROCHLORIDE; VITAMIN A; VITAMIN E; VITAMIN K|INJECTABLE|INTRAVENOUS,617030422,2018Q4;2019Q1,MVI Adult. Too few sales in these quarters for the second build to accept it.,second build of the list
+comparison_one_build,ASCORBIC ACID; BIOTIN; CYANOCOBALAMIN; DEXPANTHENOL; ERGOCALCIFEROL; FOLIC ACID; NIACINAMIDE; PYRIDOXINE HYDROCHLORIDE; RIBOFLAVIN 5'-PHOSPHATE SODIUM; THIAMINE HYDROCHLORIDE; VITAMIN A; VITAMIN E; VITAMIN K|INJECTABLE|INTRAVENOUS,617030434,2018Q4;2019Q1,MVI Adult. Too few sales in these quarters for the second build to accept it.,second build of the list
+comparison_one_build,DALTEPARIN SODIUM|INJECTABLE|SUBCUTANEOUS,000690206,2017Q3;2017Q4,Fragmin package. The second build could not settle its product.,second build of the list
+comparison_one_build,DEGARELIX ACETATE|POWDER|SUBCUTANEOUS,555668401,2017Q1;2017Q2;2017Q3,Firmagon package. Too few sales in these quarters for the second build to accept it.,second build of the list
+comparison_one_build,GADOPENTETATE DIMEGLUMINE|INJECTABLE|INJECTION,504190188,2022Q2,Magnevist. Too few sales in these quarters for the second build to accept it.,second build of the list
+comparison_one_build,IOPROMIDE|INJECTABLE|INJECTION,504190342,2016Q3;2016Q4;2020Q2;2020Q3,Ultravist package. Too few sales in these quarters for the second build to accept it.,second build of the list
+comparison_one_build,OLIVE OIL; SOYBEAN OIL|EMULSION|INTRAVENOUS,003389540,2022Q1,Clinolipid. Too few sales in these quarters for the second build to accept it.,second build of the list
+treated_one_build,"QUETIAPINE FUMARATE|TABLET, EXTENDED RELEASE|ORAL",,,Seroquel XR. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,ESTRADIOL|TABLET|VAGINAL,,,Vagifem. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,ITRACONAZOLE|SOLUTION|ORAL,,,Sporanox liquid. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,"BUDESONIDE|TABLET, EXTENDED RELEASE|ORAL",,,Uceris. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,MESALAMINE|SUPPOSITORY|RECTAL,,,Canasa. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,PYRIDOSTIGMINE BROMIDE|SYRUP|ORAL,,,Mestinon syrup. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,ACYCLOVIR|CREAM|TOPICAL,,,Zovirax cream. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,DOXEPIN HYDROCHLORIDE|TABLET|ORAL,,,Silenor. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,METFORMIN HYDROCHLORIDE|SOLUTION|ORAL,,,Riomet. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,"PANTOPRAZOLE SODIUM|FOR SUSPENSION, DELAYED RELEASE|ORAL",,,Protonix packets. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,"HYDROCODONE BITARTRATE|TABLET, EXTENDED RELEASE|ORAL",,,Hysingla ER. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,CYCLOSPORINE|EMULSION|OPHTHALMIC,,,Restasis. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,ESTRADIOL|GEL|TRANSDERMAL,,,Divigel. The second build let older products with no form on file count as an earlier generic.,second build of the list
+treated_one_build,"TESTOSTERONE|SOLUTION, METERED|TRANSDERMAL",,,Axiron. The second build counted another testosterone product as an earlier version.,second build of the list
+treated_one_build,SEVELAMER CARBONATE|FOR SUSPENSION|ORAL,,,Renvela packets. The second build did not find 50 generic prescriptions in the first three quarters.,second build of the list
+treated_one_build,"ERTAPENEM SODIUM|INJECTABLE|INTRAMUSCULAR, INTRAVENOUS",,,Invanz. The second build did not find 50 generic prescriptions in the first three quarters.,second build of the list
+treated_one_build,"HYDROCODONE BITARTRATE|CAPSULE, EXTENDED RELEASE|ORAL",,,Zohydro ER. The second build did not find 50 generic prescriptions in the first three quarters.,second build of the list
+treated_one_build,TADALAFIL|TABLET|ORAL|AB2,,,Adcirca. The second build dated the first generic to 2019Q1 instead of 2018Q3.,second build of the list
+treated_one_build,TEMSIROLIMUS|SOLUTION|INTRAVENOUS,,,Torisel. The second build dated entry from a clindamycin package with the wrong application number.,second build of the list
+drop_comparison,APIXABAN|TABLET|ORAL,000033764,,Eliquis starter pack. Neither build could place it in one market.,both builds of the list

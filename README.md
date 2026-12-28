@@ -1,82 +1,64 @@
-# First Generics and Brand Drug Prices
+# What happens to a brand drug's price after its first generic arrives?
 
-When the first generic version of a drug is approved, does the price Medicaid pays for the brand fall?
+**Prices of these brands slowed sharply, but most did not fall.** Over the three years after the first generic, Medicaid's payment per unit for the brand averaged **7.7% lower**, measured against brands with no generic (95% interval: 10.3% to 5.0% lower).
 
-**Short answer:** not clearly. The best estimate is a drop of about 5% in the first year, which is not statistically different from zero.
+![Price paths](outputs/figures/1_price_paths.png)
 
-I first studied this in a graduate paper in May 2024. Going back to it, I found an error in how the paper picked its treated drugs, fixed it, and rebuilt the study. Both the original and the corrected results are here.
+Three years after entry:
 
-**Paper as submitted:** [paper/First-Generic-Entry-Brand-Prices-2024.pdf](paper/First-Generic-Entry-Brand-Prices-2024.pdf)
+- **Average brand:** 1.3% above its starting price. Brands with no generic were 16.2% above.
+- **Typical (median) brand:** 6.9% above, against 16.8%. A third of brands were below their starting price, against 9% of the others.
+- **Prescriptions moved fast.** In the typical market the brand had 49% of prescriptions after one quarter and 10% after three years.
+- **For the typical drug, payment per unit for brand and generic together roughly halved.**
 
-## Method
-
-- **Data:** Medicaid payments for brand drugs in 2022 and 2023, from my [Medicaid Drug Price Panel](https://github.com/qlalani/medicaid-drug-price-panel)
-- **Outcome:** log of the amount paid per unit
-- **Treated:** brand drugs whose first generic was approved in 2022
-- **Model:** difference-in-differences, 2023 against 2022
+**This is not proof that generics caused the change.** The brands were already on a different path before entry, by a test set in advance. From an earlier starting point (check 5), the gap is 4.8%, not 7.7%.
 
 ## Results
 
-| Model | Effect on log price | p-value |
+| Payment per unit, brand against comparison brands | Change | 95% interval |
 | :--- | ---: | ---: |
-| Main model | −0.051 | 0.221 |
-| Main model, weighted by prescriptions | −0.051 | 0.130 |
-| Each package compared with itself within a state | −0.003 | 0.943 |
-| Only generics on sale by the end of 2022 | −0.106 | 0.206 |
-| Only generics on sale by the end of 2022, weighted | −0.131 | 0.047 |
+| **Main result, quarters 1 to 12** | **−7.7%** | −10.3% to −5.0% |
+| Year 1 | −3.6% | −5.3% to −1.8% |
+| Year 2 | −7.4% | −10.1% to −4.7% |
+| Year 3 | −11.9% | −16.4% to −7.0% |
+| Check 5: start from quarters −8 to −5 | −4.8% | −8.4% to −1.1% |
+| Check 2: compare within the same state | −16.5% | −20.0% to −12.7% |
+| Check 6: only markets with no authorized generic | −8.5% | −11.7% to −5.1% |
+| Added later: remove each brand's earlier trend | −13.4% | −17.2% to −9.4% |
 
-![Price gap by quarter](outputs/figures/price_gap_by_quarter.png)
+The 117 markets that can be followed for four years were at −3.2%, −5.9%, −9.9% and −15.0% in years 1 to 4. All checks are in [outputs/tables](outputs/tables).
 
-**There is no clear drop in brand prices in the first year.** The main estimate is about −5%, far smaller than the original paper's, and it is not significant.
+**Why is the state number larger?** In some states the payment for the brand dropped by more than half. That is about 10% of brand and state pairs after three years, against 1% for comparison brands. This looks like state payment caps. It is not proven. (A first run of check 2 weighted states wrongly and gave −16.9%.)
 
-Approval is not the same as sale: several generics approved in 2022 reached the market in 2023 or later. Among brands whose generic was on sale by the end of 2022, the estimated drop is larger. One of those two estimates just passes the 5% level, but it loses significance when some single drugs, such as Alimta, are left out. I read it as a lead to follow, not a finding.
+## How it was done
 
-## What the paper found
+1. **Start from my [Medicaid Drug Price Panel](https://github.com/qlalani/medicaid-drug-price-panel).** It is a separate project that says what every drug code is and when each first generic went on sale. The date is the first sale, not the FDA approval.
+2. **Pick the brands:** 157 markets with a first generic between 2016Q3 and 2022Q4, and 317 comparison markets with no generic.
+3. **Get prices:** Medicaid payments divided by units, by drug and quarter, nationally.
+4. **Compare** the two groups from three years before to three years after.
+5. **Check** other rules, drugs, dates and weights.
 
-Brand prices fell in every model, but none of the drops was significant at the 5% level.
+[METHODS.md](docs/METHODS.md) explains the model with an example.
 
-| Model | Paper | Rebuilt |
-| :--- | ---: | ---: |
-| Difference-in-differences | −0.823 (p = 0.077) | −0.768 (p = 0.067) |
-| + route of administration | −0.651 (p = 0.103) | −0.671 (p = 0.063) |
-| + quarter | −0.650 (p = 0.103) | −0.670 (p = 0.063) |
-| + weighted by prescriptions | −0.903 (p = 0.136) | −0.918 (p = 0.110) |
-
-The match is close but not exact. Medicaid has revised its files since 2024, and I no longer have the national files I used. The rebuild uses 2023 data through June, which comes closest to the paper.
-
-## What I corrected
-
-1. **Most treated drugs were missed.** The code compared two lists of different lengths row by row, so a brand was flagged only when the lists happened to line up. A proper match on ingredient flags 0.21% of rows instead of 0.04%.
-2. **Generics were in the comparison group.** The corrected models compare brands only with other brands.
-3. **"Drug-specific effects" were really route effects** (oral, injection and so on). The corrected models compare each drug package with itself.
-4. **Time effects were too loose.** The paper controlled for quarter of the year. The corrected models give each of the eight quarters its own effect.
-5. **Standard errors** are now clustered by ingredient, because that is the level where a generic enters.
+**Planned or added later?** The question, model, main result and checks 1 to 8 were [planned](docs/PLAN.md) before prices were seen. Added after: the price paths and medians, the state payment drops, and the checks marked "added later". Every change is in [CHANGES.md](docs/CHANGES.md).
 
 ## Limits
 
-- Payments are before rebates. Medicaid rebates on brand drugs are large, so net prices may have moved differently.
-- Only 18 treated ingredients appear in the data, and some generics launched partway through 2022. That leaves little time before treatment to check trends.
-- Only 37 of the 53 first-generic applications on the 2022 list were found in the April 2024 FDA directory.
-- Brands and generics are matched on ingredient name and route, so a brand listed under a different ingredient name is missed.
-- Medicaid hides small prescription counts, so rarely used drugs are underrepresented.
+- **Medicaid only, and before rebates.** The data cannot show what Medicaid paid in the end.
+- **Payment caps** may explain part of the fall. That is a payment rule, not a price cut.
+- **Some calls were made by hand,** each listed with its reason in [manual_rulings.csv](data/manual_rulings.csv).
 
 ## Run it
 
-You need R 4.3 or newer and these packages: `dplyr`, `readr`, `stringr`, `fixest`, `ggplot2`, `testthat`. Rebuilding the data also needs `nanoparquet`.
+Needs R with `data.table`, `fixest`, `nanoparquet` and `ggplot2`.
 
-```bash
-Rscript run_all.R             # corrected models, from the brand panel included here
-Rscript tests/test_results.R  # checks the code and results
+```
+./run.sh          # models, figures and tests, from the files in data/
+./run.sh panel    # first rebuild data/ from the panel (needs Python with duckdb)
 ```
 
-To refresh the data or rerun the original models, see [data/README.md](data/README.md).
+To rebuild `data/`, put the [panel](https://github.com/qlalani/medicaid-drug-price-panel) next to this folder and build it first. `sql/` picks the brands and gets their prices, in number order. `R/` has the models and figures.
 
-## Files
+## How it was made
 
-| Step | File |
-| :--- | :--- |
-| Take the brand drugs from the dataset and mark the treated ones | `R/01_brand_panel.R` |
-| Models as submitted, including the error | `R/02_original_models.R` |
-| Corrected models | `R/03_corrected_models.R` |
-| Chart | `R/04_figure.R` |
-| Code and drug lists from 2024 | `original/` |
+Mo Lalani did the original 2024 research, data work and analysis. This version was rebuilt with AI tools: two AI models built the drug list and the estimates separately and got the same main result, and a third checked a sample of the list. Earlier versions, and what was wrong with them, are in [archive/](archive/README.md).

@@ -26,11 +26,11 @@ for p in rows("select * from products order by application, product"):
     fda[p["application"]].append(p)
 
 medicaid = {r["ndc9"]: r for r in rows("""
-    with n as (select ndc9, list(name order by q desc) as names from (select ndc9, name, max(q) as q from mdrp group by all) group by 1),
-    a as (select ndc9, list(application order by q desc) as applications from
+    with n as (select ndc9, list(name order by q desc, name) as names from (select ndc9, name, max(q) as q from mdrp group by all) group by 1),
+    a as (select ndc9, list(application order by q desc, application) as applications from
         (select ndc9, application, max(q) as q from mdrp where application is not null group by all) group by 1)
     select ndc9, any_value(names) as names, coalesce(any_value(applications), []) as applications,
-        max_by(cod_status, q) filter (cod_status > 0) as cod_status, max_by(otc, q) as otc, max(q) as last_quarter,
+        max_by(cod_status, (q, ndc11)) filter (cod_status > 0) as cod_status, max_by(otc, (q, ndc11)) as otc, max(q) as last_quarter,
         list(distinct unit) as units, list(distinct 'AB' || te_code[2]) filter (regexp_matches(te_code, '^A[0-9]$')) as codes
     from mdrp left join n using (ndc9) left join a using (ndc9) group by 1""")}
 latest_file = max(r["last_quarter"] for r in medicaid.values())

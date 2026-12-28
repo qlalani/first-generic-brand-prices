@@ -1,8 +1,11 @@
-data/raw/*
-!data/raw/README.md
+raw
+work
+__pycache__/
+.venv/
 .Rhistory
 .RData
 .Rproj.user/
 .Renviron
 .DS_Store
 Rplots.pdf
+archive/2022-approvals/data/raw/*
